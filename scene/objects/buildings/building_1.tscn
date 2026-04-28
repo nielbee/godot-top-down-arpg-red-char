@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c5sru2nr5sqor"]
+
+[ext_resource type="Texture2D" uid="uid://d21ogx0qkl1fc" path="res://assets/image/level/buildings.png" id="1_ml3dw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ml3dw"]
+size = Vector2(469, 361)
+
+[node name="building1" type="Sprite2D" unique_id=1456969755]
+y_sort_enabled = true
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ml3dw")
+offset = Vector2(0, -261.7)
+region_enabled = true
+region_rect = Rect2(175, 282, 721, 805)
+
+[node name="luar" type="StaticBody2D" parent="." unique_id=1293693121]
+position = Vector2(0, -139.99998)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="luar" unique_id=1333729489]
+position = Vector2(25, 59.999992)
+shape = SubResource("RectangleShape2D_ml3dw")
+
+[node name="atas" type="StaticBody2D" parent="." unique_id=165631879]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="atas" unique_id=1112476434]
+position = Vector2(-229.99998, -170)
+polygon = PackedVector2Array(49.99997, 30, 469.99994, 30, 454.99994, -244.99998, 364.99994, -244.99998, 334.99994, -55, 174.99995, -55, 174.99995, -114.999985, 99.99997, -109.999985, 94.99997, -55, 49.99997, -55, 49.99997, -10, -30.000015, -40, -70.000015, -404.99994, 574.99994, -384.99994, 554.99994, 139.99998, -170.00002, 124.999985, -160.00002, 0, 49.99997, -10)
+disabled = true

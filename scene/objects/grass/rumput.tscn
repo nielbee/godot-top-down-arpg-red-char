@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://da4iqvfccq2ne"]
+
+[ext_resource type="Shader" uid="uid://dgj1h8ql8a4es" path="res://scene/resources/sway.gdshader" id="1_cbo1k"]
+[ext_resource type="Texture2D" uid="uid://c0du4e67nk551" path="res://assets/image/level/forest.png" id="2_rrcup"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hsno4"]
+shader = ExtResource("1_cbo1k")
+shader_parameter/wind_start_threshold = 0.1
+shader_parameter/wind_end_threshold = 2.0
+shader_parameter/wind_end_threshold_2 = 0.1
+shader_parameter/wind_strength = 0.2
+shader_parameter/wind_speed = 1.0
+shader_parameter/scale = 2.0
+
+[node name="rumput" type="Sprite2D" unique_id=1368381340]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_hsno4")
+texture = ExtResource("2_rrcup")
+offset = Vector2(0, -2.235)
+region_enabled = true
+region_rect = Rect2(18, 99, 12, 11)

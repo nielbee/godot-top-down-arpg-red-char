@@ -1,0 +1,61 @@
+[gd_resource type="TileSet" format=3 uid="uid://c712cdart7u50"]
+
+[ext_resource type="Texture2D" uid="uid://c0du4e67nk551" path="res://assets/image/level/forest.png" id="1_4ar0g"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x2wyq"]
+texture = ExtResource("1_4ar0g")
+0:0/size_in_atlas = Vector2i(3, 4)
+0:0/0 = 0
+0:0/0/y_sort_origin = 23
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-13.693222, 14.74655, 14.483219, 14.74655, 14.219887, 31.863077, -13.42989, 31.863077)
+4:1/0 = 0
+7:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+5:2/0 = 0
+4:2/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+6:3/0 = 0
+5:3/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+6:5/0 = 0
+5:5/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+3:6/0 = 0
+0:4/0 = 0
+0:4/0/y_sort_origin = 3
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0.26333237, 8, -1.5799866, 8, 8, -5.7932854, 8)
+2:5/0 = 0
+3:5/0 = 0
+3:4/0 = 0
+3:1/0 = 0
+3:1/0/y_sort_origin = 1
+3:0/0 = 0
+5:0/0 = 0
+7:0/0 = 0
+7:6/0 = 0
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -0.8705168, 4.5702095, -2.1762905, 8, 8, -8, 8)
+4:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+1:7/0 = 0
+0:7/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+0:5/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+
+[resource]
+physics_layer_0/collision_layer = 2
+sources/1 = SubResource("TileSetAtlasSource_x2wyq")

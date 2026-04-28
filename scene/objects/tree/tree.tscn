@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://b4xkbep1xyj3j"]
+
+[ext_resource type="Texture2D" uid="uid://c0du4e67nk551" path="res://assets/image/level/forest.png" id="1_hb20r"]
+[ext_resource type="Shader" uid="uid://dgj1h8ql8a4es" path="res://scene/resources/sway.gdshader" id="1_paktf"]
+[ext_resource type="Script" uid="uid://bh7cubwl6s2rl" path="res://scene/objects/tree/tree.gd" id="3_0icau"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0icau"]
+shader = ExtResource("1_paktf")
+shader_parameter/wind_start_threshold = 0.0
+shader_parameter/wind_end_threshold = 2.7470001304825
+shader_parameter/wind_end_threshold_2 = 0.1
+shader_parameter/wind_strength = 0.2
+shader_parameter/wind_speed = 0.83700003323773
+shader_parameter/scale = 2.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0icau"]
+size = Vector2(48, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxjqt"]
+size = Vector2(30, 23)
+
+[node name="tree" type="Sprite2D" unique_id=1662871210]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_0icau")
+texture = ExtResource("1_hb20r")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 64)
+script = ExtResource("3_0icau")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=457747043]
+position = Vector2(1, -23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1243788590]
+position = Vector2(-1, -5)
+shape = SubResource("RectangleShape2D_0icau")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=37488511]
+position = Vector2(0, -14)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=938483038]
+position = Vector2(-1, 12.5)
+shape = SubResource("RectangleShape2D_oxjqt")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

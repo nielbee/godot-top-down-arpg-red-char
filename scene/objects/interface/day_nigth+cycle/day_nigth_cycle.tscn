@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://crfa2ban8s6xj"]
+
+[ext_resource type="Script" uid="uid://dmxanv38b4nd0" path="res://scene/objects/interface/day_nigth+cycle/day_nigth_cycle.gd" id="1_uufe0"]
+
+[node name="day_nigth_cycle" type="CanvasModulate" unique_id=620775747]
+z_index = 100
+z_as_relative = false
+script = ExtResource("1_uufe0")
