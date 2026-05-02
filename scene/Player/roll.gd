@@ -8,7 +8,7 @@ const SPEED = 160
 
 @onready var bufferAttack := false
 func enter()->void:
-	$"../../hurtbox/CollisionShape2D".disabled = true
+	$"../../player_hurtbox/CollisionShape2D".disabled = true
 	$iframe.connect("timeout", iframestop)
 	$iframe.start()
 	body.isrolling = true
@@ -45,5 +45,5 @@ func exit()->void:
 	bufferAttack = false
 
 func iframestop():
-	$"../../hurtbox/CollisionShape2D".disabled = false
+	$"../../player_hurtbox/CollisionShape2D".disabled = false
 		

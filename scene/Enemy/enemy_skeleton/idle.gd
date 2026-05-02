@@ -3,11 +3,16 @@ extends State
 @onready var statem := $".."
 @onready var vision := $"../../vision"
 @onready var raycaster := $"../../vision_raycast"
+@onready var hitboxL := $"../../hitbox_l/CollisionShape2D"
+@onready var hitboxR := $"../../hitbox_r/CollisionShape2D"
 @onready var body := $"../.."
 @onready var raycastToPlayer := false
 @onready var playerIsOnSeeRange := false
 var hit = null
 func enter()->void:
+
+	hitboxL.disabled = true
+	hitboxR.disabled = true
 	vision.connect("body_exited",playerNotOnVision)
 	vision.connect("body_entered",playerOnVisionArea)
 	sprite.play("idle")

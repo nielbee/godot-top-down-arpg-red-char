@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cvhif3gol4btx" path="res://assets/image/player/Front Spritesheet.png" id="1_c0bux"]
 [ext_resource type="Script" uid="uid://c4s47bfq314hi" path="res://scene/Player/player.gd" id="1_wbm5k"]
 [ext_resource type="Texture2D" uid="uid://ccbxvqr1es8f0" path="res://assets/image/player/Side Spritesheet.png" id="2_wbm5k"]
+[ext_resource type="Shader" uid="uid://dbiv6s4we28fc" path="res://assets/image/gfx/hitEffect.gdshader" id="3_d52sb"]
 [ext_resource type="Texture2D" uid="uid://h0kacbx10dps" path="res://assets/image/player/Back Spritesheet.png" id="3_fd65k"]
 [ext_resource type="Script" uid="uid://dy1sdl4vn68of" path="res://addons/statemanager/state_machine.gd" id="5_fd65k"]
 [ext_resource type="Script" uid="uid://x4qgdfdw2wnw" path="res://scene/Player/idle.gd" id="6_fra3v"]
@@ -18,6 +19,10 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xdy75"]
 radius = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_38fwo"]
+shader = ExtResource("3_d52sb")
+shader_parameter/active = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wc08p"]
 atlas = ExtResource("1_c0bux")
@@ -1073,15 +1078,16 @@ shape = SubResource("CircleShape2D_xdy75")
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1279042597]
 z_as_relative = false
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_38fwo")
 position = Vector2(0, -5)
 sprite_frames = SubResource("SpriteFrames_ubkc7")
 animation = &"up_att"
 autoplay = "side_walk"
 
-[node name="hurtbox" type="Area2D" parent="." unique_id=715155449]
+[node name="player_hurtbox" type="Area2D" parent="." unique_id=715155449]
 position = Vector2(-1, -5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=16297527]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_hurtbox" unique_id=16297527]
 position = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_wc08p")
 debug_color = Color(0.561586, 0, 0.114802025, 0.41960785)

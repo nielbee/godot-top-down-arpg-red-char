@@ -35,6 +35,7 @@ enabled=PackedStringArray("res://addons/scatter2d/plugin.cfg")
 
 PLAYER_HITBOX=""
 ENEMY_HURTBOX=""
+ENEMY_HITBOX=""
 
 [input]
 

@@ -10,7 +10,6 @@ const SPEED = 10
 
 @onready var toatt2 := false
 func enter()->void:
-	shaker.add_trauma(0.5)
 
 	body.isattacking = true
 	
@@ -32,10 +31,10 @@ func enter()->void:
 			sprite.play("side_att")
 			$"../../hitbox/hidbox_rigth/CollisionShape2D".disabled = false
 	await sprite.animation_finished
-	if toatt2:
-		statem.change_state("att2")
-	else:
-		statem.change_state("idle")
+	#if toatt2:
+		#statem.change_state("att2")
+	#else:
+	statem.change_state("idle")
 
 func exit()->void:
 	$"../../hitbox/hitbox_down/CollisionShape2D".disabled = true

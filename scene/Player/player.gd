@@ -7,6 +7,7 @@ class_name SifaPlayer
 @onready var playerSt : PlayerStatus
 @onready var playerCam := $Camera2D
 @onready var effect := $gfx/playereffect
+@onready var shaker:= $Camera2D/CameraShake
 
 
 const SPEED = 100.0
@@ -16,18 +17,31 @@ var facing := Vector2.DOWN
 
 func _ready() -> void:
 	effect.connect("animation_finished",hideeffect)
-	#playerSt = PlayerStatus.load_status()
+	playerSt = PlayerStatus.load_status()
 	#print(playerSt.health)
 	#
 	#playerSt.health = 50
 	#playerSt.save_status() <- how to use save and load
 
 func attackConnected():
+	shaker.add_trauma(0.5)
 	effect.show()
 	effect.play("impact")
 
 func hideeffect():
 	effect.hide()
+
+func getHiited(enemyDir : Vector2, hitDamage : int):
+	velocity = enemyDir-global_position.normalized() * 120
+	move_and_slide()
+	sprite.material.set("shader_parameter/active",true)
+	shaker.add_trauma(0.5)
+	playerSt.health -= hitDamage
+	var timer := get_tree().create_timer(0.4)
+	await timer.timeout
+	sprite.material.set("shader_parameter/active",false)
+	
+
 
 func _physics_process(delta: float) -> void:
 	var dirx := Input.get_axis("ui_left","ui_right")
