@@ -8,6 +8,7 @@ const SPEED = 160
 
 @onready var bufferAttack := false
 func enter()->void:
+	body.velocity = body.direction.normalized() * SPEED
 	$"../../player_hurtbox/CollisionShape2D".disabled = true
 	$iframe.connect("timeout", iframestop)
 	$iframe.start()
@@ -38,7 +39,7 @@ func enter()->void:
 func update(_delta:float)->void:
 	if Input.is_action_just_pressed("attack"):
 		bufferAttack = true
-	body.velocity = body.facing * SPEED
+	
 	body.move_and_slide()
 
 func exit()->void:

@@ -17,7 +17,7 @@ func enter()->void:
 	sprite.play("areaAttack")
 	enableHitBox = true
 	await sprite.animation_finished
-	statem.change_state("idle")
+	statem.change_state("chase")
 	
 func update(_delta:float)->void:
 	if enableHitBox :

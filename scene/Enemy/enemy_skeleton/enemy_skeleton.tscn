@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://d4n0kr6y5yenc" path="res://scene/Enemy/enemy_skeleton/attack.gd" id="7_rk61a"]
 [ext_resource type="Script" uid="uid://cmrgkl71nb4lu" path="res://addons/statemanager/state.gd" id="8_3p3gt"]
 [ext_resource type="Script" uid="uid://dmfc13nx18hlp" path="res://scene/Enemy/enemy_skeleton/aoeattack.gd" id="10_mku68"]
+[ext_resource type="Script" uid="uid://dafn43ybi82g2" path="res://scene/Enemy/enemy_skeleton/death.gd" id="11_o5jbi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rk61a"]
 radius = 73.0
@@ -20,10 +21,10 @@ size = Vector2(32, 34.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emjo5"]
 size = Vector2(110, 190)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8sh2l"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vk5y"]
 size = Vector2(35, 57)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vk5y"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8sh2l"]
 size = Vector2(35, 57)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mku68"]
@@ -369,7 +370,7 @@ size = Vector2(30.5, 7)
 
 [node name="enemy_skeleton" type="CharacterBody2D" unique_id=1596379824]
 collision_layer = 32
-collision_mask = 9
+collision_mask = 8
 script = ExtResource("1_cur64")
 
 [node name="vision_raycast" type="RayCast2D" parent="." unique_id=596027446]
@@ -397,19 +398,19 @@ position = Vector2(56, 0)
 shape = SubResource("RectangleShape2D_emjo5")
 debug_color = Color(1, 1, 1, 0.27058825)
 
-[node name="hitbox_l" type="Area2D" parent="." unique_id=929324284 groups=["ENEMY_HITBOX"]]
-collision_layer = 32
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox_l" unique_id=1134104430]
-position = Vector2(-20.5, -21.5)
-shape = SubResource("RectangleShape2D_8sh2l")
-
 [node name="hitbox_r" type="Area2D" parent="." unique_id=1127131743 groups=["ENEMY_HITBOX"]]
 collision_layer = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox_r" unique_id=1851501743]
 position = Vector2(16.5, -21.5)
 shape = SubResource("RectangleShape2D_3vk5y")
+
+[node name="hitbox_l" type="Area2D" parent="." unique_id=929324284 groups=["ENEMY_HITBOX"]]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox_l" unique_id=1134104430]
+position = Vector2(-20.5, -21.5)
+shape = SubResource("RectangleShape2D_8sh2l")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2035905184]
 y_sort_enabled = true
@@ -453,6 +454,10 @@ metadata/_custom_type_script = "uid://cmrgkl71nb4lu"
 
 [node name="aoeattack" type="Node" parent="StateMachine" unique_id=2109004859]
 script = ExtResource("10_mku68")
+metadata/_custom_type_script = "uid://cmrgkl71nb4lu"
+
+[node name="death" type="Node" parent="StateMachine" unique_id=534518241]
+script = ExtResource("11_o5jbi")
 metadata/_custom_type_script = "uid://cmrgkl71nb4lu"
 
 [connection signal="area_entered" from="body_hurtbox" to="." method="_on_body_hurtbox_area_entered"]

@@ -17,14 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://de6uglfg2ue5t" path="res://assets/image/light.png" id="13_uxur0"]
 [ext_resource type="PackedScene" uid="uid://d3hmq7q13ns5e" path="res://scene/Enemy/enemy_skeleton/enemy_skeleton.tscn" id="15_htxgs"]
 
-[sub_resource type="Resource" id="Resource_htxgs"]
+[sub_resource type="Resource" id="Resource_uxur0"]
 script = ExtResource("8_uxur0")
 amount = 30
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_jm3ot"]
+[sub_resource type="Resource" id="Resource_b6ig6"]
 script = ExtResource("6_xlosf")
-stack = Array[ExtResource("7_mk8eu")]([SubResource("Resource_htxgs")])
+stack = Array[ExtResource("7_mk8eu")]([SubResource("Resource_uxur0")])
 
 [sub_resource type="Resource" id="Resource_mbwib"]
 script = ExtResource("10_htxgs")
@@ -114,7 +114,7 @@ position = Vector2(254, 210)
 [node name="Scatter2D" type="Node2D" parent="ysort_all/trees" unique_id=430490713]
 position = Vector2(293, 98)
 script = ExtResource("5_f11ni")
-modifier_stack = SubResource("Resource_jm3ot")
+modifier_stack = SubResource("Resource_b6ig6")
 metadata/_custom_type_script = "uid://blehcnoynshbt"
 
 [node name="ScatterShape" type="Node2D" parent="ysort_all/trees/Scatter2D" unique_id=1595755550]
@@ -151,7 +151,6 @@ texture_scale = 0.2
 position = Vector2(470, 248)
 
 [node name="rain" type="GPUParticles2D" parent="." unique_id=1114169607]
-visible = false
 position = Vector2(372, 268)
 amount = 1000
 sub_emitter = NodePath(".")

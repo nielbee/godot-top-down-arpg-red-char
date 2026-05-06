@@ -22,8 +22,7 @@ func enter()->void:
 			sprite.play("side_idle")
 
 func update(delta: float) -> void:
-	if Input.is_action_just_pressed("roll") and !body.isrolling:
-		statem.change_state("roll")
+	
 	if Input.is_action_just_pressed("attack") and !body.isattacking:
 		statem.change_state("att1")
 	if body.direction != Vector2.ZERO and !body.isrolling and !body.isattacking:

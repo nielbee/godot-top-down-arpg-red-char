@@ -6,7 +6,8 @@ class_name SifaPlayer
 @onready var isattacking := false
 @onready var playerSt : PlayerStatus
 @onready var playerCam := $Camera2D
-@onready var effect := $gfx/playereffect
+@onready var statem := $StateMachine
+@onready var pauseMenu := preload("res://scene/user_interface/in_game.tscn")
 @onready var shaker:= $Camera2D/CameraShake
 
 
@@ -16,7 +17,7 @@ var direction : Vector2
 var facing := Vector2.DOWN
 
 func _ready() -> void:
-	effect.connect("animation_finished",hideeffect)
+	#effect.connect("animation_finished",hideeffect)
 	playerSt = PlayerStatus.load_status()
 	#print(playerSt.health)
 	#
@@ -25,11 +26,12 @@ func _ready() -> void:
 
 func attackConnected():
 	shaker.add_trauma(0.5)
-	effect.show()
-	effect.play("impact")
+	#effect.show()
+	#effect.play("impact")
 
 func hideeffect():
-	effect.hide()
+	pass
+	#effect.hide()
 
 func getHiited(enemyDir : Vector2, hitDamage : int):
 	velocity = enemyDir-global_position.normalized() * 120
@@ -44,6 +46,7 @@ func getHiited(enemyDir : Vector2, hitDamage : int):
 
 
 func _physics_process(delta: float) -> void:
+	
 	var dirx := Input.get_axis("ui_left","ui_right")
 	var diry := Input.get_axis("ui_up","ui_down")
 	direction = Vector2(dirx,diry).normalized()
@@ -64,3 +67,9 @@ func get_4dir(velocity: Vector2) -> Vector2:
 		return Vector2.RIGHT if velocity.x > 0 else Vector2.LEFT
 	else:
 		return Vector2.DOWN if velocity.y > 0 else Vector2.UP
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		add_child(pauseMenu.instantiate())
+		get_tree().paused=true
+		
