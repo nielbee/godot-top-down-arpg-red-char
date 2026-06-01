@@ -4,6 +4,6 @@ func _ready() -> void:
 
 
 func  _process(delta: float) -> void:
-	if Input.is_action_just_pressed("pause"):
+	if Input.is_action_just_pressed("pause") or $Control/Panel/HBoxContainer/Button.button_pressed:
 		get_tree().paused = false
 		queue_free()

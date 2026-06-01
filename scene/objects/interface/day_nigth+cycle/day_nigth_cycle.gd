@@ -1,10 +1,10 @@
 extends CanvasModulate
-
 var time := 0.0
 var day_length := 60.0  # full cycle 10 menit 
 
-var gradient := Gradient.new()
 
+var gradient := Gradient.new()
+var PAGI : bool
 func _ready():
 	# 0.0 → Day (white)
 	gradient.add_point(0.0, Color(1, 1, 1))
@@ -23,6 +23,8 @@ func _ready():
 
 
 func _process(delta):
+	PAGI = time < day_length / 4 and time >= 0 
+	GlobalLogger.info(PAGI,self.name)
 	time = fmod(time + delta, day_length)
 	var t = time / day_length
 	color = gradient.sample(t)

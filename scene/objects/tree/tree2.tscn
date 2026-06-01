@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://r40ogmb07irt"]
+
+[ext_resource type="Texture2D" uid="uid://dxxafutkwkw5b" path="res://assets/image/level/ForgottenMemories/Trees_seperated.png" id="1_i81s4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i81s4"]
+radius = 27.018513
+
+[node name="TREE" type="Sprite2D" unique_id=1632228116]
+y_sort_enabled = true
+texture = ExtResource("1_i81s4")
+offset = Vector2(0, -9.655)
+region_enabled = true
+region_rect = Rect2(394, 174, 54, 75)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1214724766]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=970562575]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_i81s4")

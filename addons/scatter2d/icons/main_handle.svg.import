@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmjp2vpqp4qjy"
 path.s3tc="res://.godot/imported/main_handle.svg-5a03558128993ff8804e6ff258c521df.s3tc.ctex"
+path.etc2="res://.godot/imported/main_handle.svg-5a03558128993ff8804e6ff258c521df.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/scatter2d/icons/main_handle.svg"
-dest_files=["res://.godot/imported/main_handle.svg-5a03558128993ff8804e6ff258c521df.s3tc.ctex"]
+dest_files=["res://.godot/imported/main_handle.svg-5a03558128993ff8804e6ff258c521df.s3tc.ctex", "res://.godot/imported/main_handle.svg-5a03558128993ff8804e6ff258c521df.etc2.ctex"]
 
 [params]
 

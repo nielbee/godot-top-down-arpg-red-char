@@ -53,15 +53,15 @@ func _physics_process(delta: float) -> void:
 	if direction!= Vector2.ZERO:
 		facing=get_4dir(velocity)
 		
-	#offset camera a little
-	if dirx > 0 :	
-		playerCam.set("drag_horizontal_offset", lerpf(0.0,2.0,0.1))
-	elif dirx < 0 :
-		playerCam.set("drag_horizontal_offset", lerpf(0.0,-2.0,0.1))
-	if diry > 0 :	
-		playerCam.set("drag_vertical_offset", lerpf(0.0,1.0,0.2))
-	elif diry < 0 :
-		playerCam.set("drag_vertical_offset", lerpf(0.0,-1.0,0.2))
+	##offset camera a little
+	#if dirx > 0 :	
+		#playerCam.set("drag_horizontal_offset", lerpf(0.0,2.0,0.1))
+	#elif dirx < 0 :
+		#playerCam.set("drag_horizontal_offset", lerpf(0.0,-2.0,0.1))
+	#if diry > 0 :	
+		#playerCam.set("drag_vertical_offset", lerpf(0.0,1.0,0.2))
+	#elif diry < 0 :
+		#playerCam.set("drag_vertical_offset", lerpf(0.0,-1.0,0.2))
 func get_4dir(velocity: Vector2) -> Vector2:
 	if abs(velocity.x) > abs(velocity.y):
 		return Vector2.RIGHT if velocity.x > 0 else Vector2.LEFT

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://dganxiihxtxa5" path="res://scene/Player/run.gd" id="11_co0lx"]
 [ext_resource type="Texture2D" uid="uid://de6uglfg2ue5t" path="res://assets/image/light.png" id="12_kidpo"]
 [ext_resource type="Script" uid="uid://cmrgkl71nb4lu" path="res://addons/statemanager/state.gd" id="13_i0aa2"]
+[ext_resource type="PackedScene" uid="uid://bq2sqb1u1l5ve" path="res://addons/virtual_joystick/test/test.tscn" id="16_d52sb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xdy75"]
 radius = 5.0
@@ -1137,7 +1138,7 @@ debug_color = Color(0.561586, 0, 0.114802025, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1728221288]
 position = Vector2(-1, -5)
-zoom = Vector2(4.01, 4.01)
+zoom = Vector2(5, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
@@ -1211,3 +1212,5 @@ metadata/_custom_type_script = "uid://cmrgkl71nb4lu"
 [node name="hurt" type="Node" parent="StateMachine" unique_id=589177380]
 script = ExtResource("13_i0aa2")
 metadata/_custom_type_script = "uid://cmrgkl71nb4lu"
+
+[node name="Test" parent="." unique_id=1139797741 instance=ExtResource("16_d52sb")]

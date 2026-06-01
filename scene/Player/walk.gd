@@ -6,19 +6,7 @@ extends State
 func enter()->void:
 	if body.direction != Vector2.ZERO:
 		body.facing = body.get_4dir(body.direction)
-	#match body.facing:
-		#Vector2.DOWN:
-			#sprite.flip_h = false
-			#sprite.play("down_walk")
-		#Vector2.UP:
-			#sprite.flip_h = false
-			#sprite.play("up_walk")
-		#Vector2.LEFT:
-			#sprite.flip_h = true
-			#sprite.play("side_walk")
-		#Vector2.RIGHT:
-			#sprite.flip_h = false
-			#sprite.play("side_walk")
+
 
 func update(_delta:float)->void:
 	match body.facing:

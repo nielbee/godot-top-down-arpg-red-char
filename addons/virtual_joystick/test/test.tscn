@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bq2sqb1u1l5ve"]
+
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="1_4k4lh"]
+[ext_resource type="Texture2D" uid="uid://bjf58pnev6qmo" path="res://assets/image/Button/sword_button.png" id="2_chhe2"]
+[ext_resource type="Texture2D" uid="uid://ce7yunqipbt2s" path="res://assets/image/Button/dash_button.png" id="3_uvybk"]
+[ext_resource type="Texture2D" uid="uid://b1jdmgtsxrcdd" path="res://assets/image/Button/jump_button.png" id="4_0kkhq"]
+
+[node name="Test" type="Node2D" unique_id=192249407]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1444186227]
+
+[node name="Virtual joystick left" parent="UI" unique_id=915359229 instance=ExtResource("1_4k4lh")]
+offset_top = -529.0
+offset_right = 539.0
+deadzone_size = 16.0
+clampzone_size = 69.0
+joystick_mode = 1
+
+[node name="actionBtn" type="Control" parent="UI" unique_id=1270815672]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -507.0
+offset_top = -473.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="attbtn" type="TouchScreenButton" parent="UI/actionBtn" unique_id=284154115]
+position = Vector2(247.99998, 59.999992)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("2_chhe2")
+action = "attack"
+
+[node name="rollbtn" type="TouchScreenButton" parent="UI/actionBtn" unique_id=1976450740]
+position = Vector2(34, 65.99999)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("3_uvybk")
+action = "roll"
+
+[node name="menuBtn" type="Control" parent="UI" unique_id=1699750675]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_bottom = 115.0
+grow_horizontal = 0
+
+[node name="center" type="Control" parent="UI/menuBtn" unique_id=583782752]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pause" type="TouchScreenButton" parent="UI/menuBtn/center" unique_id=665712598]
+texture_normal = ExtResource("4_0kkhq")
+action = "pause"
